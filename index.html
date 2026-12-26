@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-Powered Student Learning Assistant — an SDG 4 Quality Education prototype." />
+  <title>LearnMate AI | Student Learning Assistant</title>
+  <style>
+    :root {
+      --ink: #19233b;
+      --muted: #63708a;
+      --brand: #5637a6;
+      --brand-dark: #38236f;
+      --accent: #19a7a0;
+      --paper: #f7f8fc;
+      --white: #ffffff;
+      --line: #e4e8f1;
+      --shadow: 0 18px 48px rgba(35, 34, 77, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; color: white; background: linear-gradient(135deg, var(--brand), #8d63dc); font-size: 20px; }
+    nav { display: flex; gap: 24px; align-items: center; }
+    nav a { text-decoration: none; color: var(--muted); font-weight: 650; font-size: 14px; }
+    nav a:hover { color: var(--brand); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 12px 18px; border: 0; border-radius: 12px; background: var(--brand); color: white; font-weight: 750; text-decoration: none; cursor: pointer; box-shadow: 0 8px 20px rgba(86,55,166,.20); transition: transform .15s, background .15s; }
+    .btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
+    .btn.secondary { background: white; color: var(--brand); border: 1px solid #d8d0ef; box-shadow: none; }
+    .hero { padding: 76px 0 64px; background: radial-gradient(circle at 85% 20%, #e8e0ff 0, transparent 28%), linear-gradient(135deg, #f3f0ff, #f8fbff 60%, #eaf9f7); }
+    .hero-grid { display: grid; grid-template-columns: 1.18fr .82fr; gap: 42px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #d8d0ef; background: rgba(255,255,255,.75); color: var(--brand-dark); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    h1 { margin: 18px 0 16px; font-size: clamp(36px, 5vw, 58px); line-height: 1.06; letter-spacing: -.055em; }
+    .hero p { color: var(--muted); font-size: 17px; max-width: 650px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .hero-card { background: rgba(255,255,255,.86); border: 1px solid white; padding: 26px; border-radius: 26px; box-shadow: var(--shadow); }
+    .hero-card h3 { margin: 0 0 8px; font-size: 17px; }
+    .hero-card p { margin: 0; font-size: 14px; }
+    .mini-stat { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-top: 1px solid var(--line); }
+    .mini-stat:first-of-type { margin-top: 18px; }
+    .mini-icon { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: #f0ecff; color: var(--brand); font-weight: 900; }
+    .mini-stat strong { display: block; font-size: 14px; }
+    .mini-stat span { display: block; color: var(--muted); font-size: 12px; }
+    section { padding: 68px 0; }
+    .section-head { max-width: 700px; margin-bottom: 28px; }
+    .section-head h2 { margin: 0 0 8px; font-size: clamp(27px, 3vw, 36px); letter-spacing: -.035em; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature { background: white; border: 1px solid var(--line); border-radius: 20px; padding: 23px; box-shadow: 0 8px 22px rgba(35,34,77,.04); }
+    .feature .glyph { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: #f0ecff; color: var(--brand); font-size: 22px; margin-bottom: 14px; }
+    .feature h3 { margin: 0 0 7px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+    .feature button { margin-top: 16px; background: transparent; border: 0; color: var(--brand); font-weight: 800; padding: 0; cursor: pointer; }
+    .how { background: #fff; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { border-left: 3px solid var(--accent); padding: 5px 0 5px 18px; }
+    .step b { color: var(--brand); font-size: 13px; }
+    .step h3 { margin: 5px 0; font-size: 17px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .project { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .panel { background: white; border: 1px solid var(--line); border-radius: 22px; padding: 25px; }
+    .panel h3 { margin-top: 0; }
+    .panel p, .panel li { color: var(--muted); font-size: 14px; }
+    .panel ul { padding-left: 20px; }
+    .cta { background: linear-gradient(135deg, #38236f, #6445b8); color: white; border-radius: 26px; padding: 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .cta h2 { margin: 0 0 7px; font-size: 27px; }
+    .cta p { margin: 0; color: #e5def8; }
+    .cta .btn { background: white; color: var(--brand-dark); box-shadow: none; white-space: nowrap; }
+    footer { padding: 30px 0; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+    .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .notice { margin-top: 18px; padding: 13px 15px; border-radius: 12px; background: #effaf8; color: #176760; font-size: 13px; }
+    @media (max-width: 820px) { .hero-grid, .project { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, 1fr); } nav { display: none; } .hero { padding: 54px 0; } }
+    @media (max-width: 560px) { .wrap { width: min(100% - 28px, 1120px); } .grid, .steps { grid-template-columns: 1fr; } .cta { display: block; } .cta .btn { margin-top: 18px; } h1 { font-size: 39px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="brand-mark">✦</span><span>LearnMate AI</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#features">Features</a><a href="#how">How it works</a><a href="#about">About project</a>
+      </nav>
+      <a class="btn" href="https://cdn.botpress.cloud/webchat/v3.7/shareable.html?configUrl=https://files.bpcontent.cloud/2026/12/26/12/20261226124740-DQ0GVIO8.json" target="_blank" rel="noopener">Open AI Assistant ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">UN SDG 4 · Quality Education</span>
+          <h1>Learn better.<br><span style="color:var(--brand)">Ask anything.</span></h1>
+          <p>LearnMate AI is an educational assistant prototype designed to make technical learning more approachable. Ask for clear explanations, practice questions, study plans and learning guidance.</p>
+          <div class="actions">
+            <a class="btn" href="https://cdn.botpress.cloud/webchat/v3.7/shareable.html?configUrl=https://files.bpcontent.cloud/2026/12/26/12/20261226124740-DQ0GVIO8.json" target="_blank" rel="noopener">Start learning ↗</a>
+            <a class="btn secondary" href="#features">Explore features</a>
+          </div>
+          <div class="notice">Prototype note: The AI assistant opens in Botpress in a new tab. Use the prompts on this page to try its learning features.</div>
+        </div>
+        <aside class="hero-card">
+          <h3>Your learning companion</h3>
+          <p>Focused on beginner-friendly explanations and structured study support.</p>
+          <div class="mini-stat"><div class="mini-icon">AI</div><div><strong>Concept explanations</strong><span>Understand technical topics step by step</span></div></div>
+          <div class="mini-stat"><div class="mini-icon">Q</div><div><strong>Practice questions</strong><span>Generate a short topic-based quiz</span></div></div>
+          <div class="mini-stat"><div class="mini-icon">7D</div><div><strong>Study planning</strong><span>Build a practical weekly learning plan</span></div></div>
+          <div class="mini-stat"><div class="mini-icon">↗</div><div><strong>Career guidance</strong><span>Explore internship and interview preparation</span></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head"><h2>What can you do with LearnMate AI?</h2><p>Choose a learning activity. The assistant opens in Botpress so you can ask your question directly.</p></div>
+        <div class="grid">
+          <article class="feature"><div class="glyph">✦</div><h3>Learn a concept</h3><p>Ask for simple explanations of AI, machine learning, deep learning, NLP or programming fundamentals.</p><button data-prompt="Explain Artificial Intelligence in simple English with a practical example.">Try this prompt →</button></article>
+          <article class="feature"><div class="glyph">✓</div><h3>Practice quiz</h3><p>Request multiple-choice questions on a topic, then answer them and ask for feedback.</p><button data-prompt="Create a 5-question multiple-choice quiz about Artificial Intelligence. Ask one question at a time and check my answers.">Try this prompt →</button></article>
+          <article class="feature"><div class="glyph">▦</div><h3>Create a study plan</h3><p>Ask for a daily or weekly plan based on your subject, current level and available time.</p><button data-prompt="Create a 7-day beginner study plan for Python. I can study 1 hour per day.">Try this prompt →</button></article>
+          <article class="feature"><div class="glyph">◎</div><h3>Understand machine learning</h3><p>Explore supervised, unsupervised and reinforcement learning with examples.</p><button data-prompt="Explain the three main types of Machine Learning with simple examples.">Try this prompt →</button></article>
+          <article class="feature"><div class="glyph">⌘</div><h3>Explore deep learning and NLP</h3><p>Learn about neural networks, language processing and common applications.</p><button data-prompt="Explain the difference between Deep Learning and Natural Language Processing.">Try this prompt →</button></article>
+          <article class="feature"><div class="glyph">↗</div><h3>Prepare for opportunities</h3><p>Get general guidance on building a resume, finding internships and preparing for interviews.</p><button data-prompt="Give me a practical checklist to prepare for a technical internship interview.">Try this prompt →</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <div class="wrap">
+        <div class="section-head"><h2>How it works</h2><p>A simple learning flow that keeps the student in control.</p></div>
+        <div class="steps">
+          <div class="step"><b>STEP 01</b><h3>Choose a topic</h3><p>Select a learning feature or enter a question in the AI assistant.</p></div>
+          <div class="step"><b>STEP 02</b><h3>Interact with AI</h3><p>The Botpress assistant responds using its configured instructions and knowledge source.</p></div>
+          <div class="step"><b>STEP 03</b><h3>Continue learning</h3><p>Ask follow-up questions, request a quiz or create a study plan.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><h2>Project overview</h2><p>LearnMate AI is a prototype aligned with Sustainable Development Goal 4: Quality Education.</p></div>
+        <div class="project">
+          <div class="panel"><h3>Problem addressed</h3><p>Students may need additional explanations and guided practice when learning technical subjects. Access to timely, beginner-friendly learning support can be inconsistent.</p><h3>Proposed solution</h3><p>A web-based learning portal linked to an AI educational assistant. It provides a single place to request explanations, practice questions, study plans and general learning guidance.</p></div>
+          <div class="panel"><h3>Technology stack</h3><ul><li>Botpress Studio – conversational AI agent and Webchat</li><li>Generative AI – natural-language responses</li><li>Knowledge Base – curated educational content</li><li>HTML – page structure</li><li>CSS – responsive interface and visual design</li><li>JavaScript – feature prompt actions</li><li>GitHub – source-code repository and project documentation</li></ul><h3>SDG alignment</h3><p>SDG 4 aims to ensure inclusive and equitable quality education and promote lifelong learning opportunities for all.</p></div>
+        </div>
+        <div class="cta" style="margin-top:24px"><div><h2>Ready to start learning?</h2><p>Open the AI assistant and ask your first question.</p></div><a class="btn" href="https://cdn.botpress.cloud/webchat/v3.7/shareable.html?configUrl=https://files.bpcontent.cloud/2026/12/26/12/20261226124740-DQ0GVIO8.json" target="_blank" rel="noopener">Launch assistant ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap foot"><span>© <span id="year"></span> LearnMate AI · Student Capstone Prototype</span><span>Aligned with UN SDG 4 – Quality Education</span></div></footer>
+  <script>
+    const BOT_URL = 'https://cdn.botpress.cloud/webchat/v3.7/shareable.html?configUrl=https://files.bpcontent.cloud/2026/12/26/12/20261226124740-DQ0GVIO8.json';
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('[data-prompt]').forEach((button) => {
+      button.addEventListener('click', () => {
+        // The shareable preview opens in a new tab. Copy the suggested prompt for the learner.
+        const prompt = button.getAttribute('data-prompt');
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(prompt).catch(() => {});
+        }
+        window.open(BOT_URL, '_blank', 'noopener');
+        button.textContent = 'Prompt copied — paste it in the assistant';
+      });
+    });
+  </script>
+</body>
+</html>
